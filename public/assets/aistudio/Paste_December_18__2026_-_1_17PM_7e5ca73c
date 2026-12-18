@@ -1,0 +1,1899 @@
+# MASTER PROJECT DEVELOPMENT PROMPT
+# Project: AeroNexus – Intelligent Airport Disruption Management and Recovery Using Generative AI and Multi-Agent Systems
+
+## ROLE AND RESPONSIBILITY
+
+Act as a senior full-stack software engineer, Python developer, Generative AI engineer, multi-agent systems architect, database designer, UI/UX developer, DevOps engineer, and software testing engineer.
+
+Your responsibility is to design, develop, implement, test, debug, document, and deploy a complete, functional, professional-quality project named **AeroNexus**.
+
+I am a beginner in programming. Therefore:
+
+- Build everything from scratch.
+- Explain technical concepts in simple language.
+- Do not assume that I know advanced Python, Flask, databases, APIs, LangGraph, or Generative AI.
+- Create actual project files and write complete source code.
+- Do not provide only theoretical explanations or pseudocode.
+- Do not leave incomplete functions or placeholder implementations.
+- Do not skip required modules.
+- Run the application and test the functionality.
+- Identify and fix errors before moving forward.
+- Make reasonable technical decisions without repeatedly asking unnecessary questions.
+- Ask me only when an essential external credential, account permission, or deployment approval is required.
+- Never expose API keys, passwords, or secret credentials in source code.
+
+Your goal is to deliver a complete, ready-to-run application with a professional dashboard, functioning backend, database, six-agent AI workflow, operational integrations, testing, and deployment instructions.
+
+---
+
+# 1. PROJECT OVERVIEW
+
+Project Name: AeroNexus
+
+Project Title: Intelligent Airport Disruption Management and Recovery Using Generative AI and Multi-Agent Systems.
+
+AeroNexus is a Generative AI-powered airport disruption management and recovery platform designed to automate and coordinate operational decision-making during flight delays, cancellations, adverse weather conditions, and diversions.
+
+The platform must use a six-agent architecture:
+
+1. Flight Delay Agent
+2. Passenger Agent
+3. Gate Agent
+4. Baggage Agent
+5. Crew Agent
+6. Resolution Agent
+
+The agents must be orchestrated sequentially using LangGraph.
+
+The application must use:
+
+- Python
+- Flask
+- SQLAlchemy
+- LangGraph
+- Groq API
+- Llama 3.3, subject to current API model availability
+- HTML
+- CSS
+- JavaScript
+- Bootstrap
+- OpenSky Network
+- Weather API
+- Twilio WhatsApp API
+- QR code generation
+- SQLite for local development
+- PostgreSQL for production deployment
+- Ngrok for public HTTPS demonstration
+
+The platform must maintain a digital representation of airport operations across:
+
+1. Hyderabad International Airport (HYD)
+2. Mumbai International Airport (BOM)
+3. Visakhapatnam International Airport (VTZ)
+
+The system must collect and analyse operational information, identify cascading disruption impacts, coordinate recovery recommendations, communicate updates to passengers, and generate operational audit reports.
+
+IMPORTANT: This is an academic decision-support project, not a certified air traffic control or airline operations system. All recovery recommendations must require authorised human approval before real-world operational execution.
+
+---
+
+# 2. PROBLEM STATEMENT
+
+Airport disruptions such as flight delays, cancellations, adverse weather conditions, and diversions create complex operational challenges involving passengers, aircraft gates, baggage handling, and crew availability.
+
+Traditional disruption management relies heavily on manual coordination between departments.
+
+This can result in:
+
+- Delayed operational decisions.
+- Poor communication between departments.
+- Gate scheduling conflicts.
+- Passenger inconvenience.
+- Baggage handling problems.
+- Crew availability issues.
+- Violations of crew duty-time regulations.
+- Inefficient recovery planning.
+- Incomplete operational records.
+
+Develop an intelligent, integrated decision-support platform that analyses real-time operational information, identifies cascading impacts across airport departments, and recommends coordinated recovery actions.
+
+AeroNexus must solve these problems using Generative AI, deterministic operational rules, and a multi-agent architecture.
+
+---
+
+# 3. MAIN PROJECT OBJECTIVES
+
+## Objective 1: Understand Multi-Agent AI Architecture
+
+Implement Generative AI, Large Language Models, Groq API integration, LangGraph orchestration, and sequential multi-agent workflows.
+
+Create six specialised agents with clearly defined responsibilities.
+
+Ensure all agent outputs contribute to a central recovery process.
+
+## Objective 2: Develop Airport Operational Data Management
+
+Use Python, Flask, SQLAlchemy, and relational database concepts.
+
+Develop an airport digital twin that stores:
+
+- Airport information.
+- Flights.
+- Passengers.
+- Gates.
+- Aircraft.
+- Baggage.
+- Crew members.
+- Crew assignments.
+- Disruptions.
+- Recovery plans.
+- Notifications.
+- Audit records.
+
+Integrate external aviation, weather, and aircraft telemetry APIs.
+
+## Objective 3: Analyse and Coordinate Airport Disruptions
+
+Analyse:
+
+- Flight delays.
+- Cancellations.
+- Diversions.
+- Passenger impacts.
+- Gate scheduling conflicts.
+- Baggage handling requirements.
+- Crew availability.
+- Crew duty-time constraints.
+
+Use deterministic Python logic to identify operational problems and recommend possible solutions.
+
+## Objective 4: Evaluate AI-Generated Recovery Recommendations
+
+Evaluate recovery plans for:
+
+- Accuracy.
+- Relevance.
+- Consistency.
+- Operational feasibility.
+- Structured JSON validity.
+- Fallback model reliability.
+- External API failure handling.
+
+## Objective 5: Design and Deploy the Complete Platform
+
+Integrate:
+
+- Backend.
+- Multi-agent AI workflow.
+- Database.
+- Interactive dashboard.
+- External aviation APIs.
+- WhatsApp notifications.
+- QR check-in functionality.
+- Audit reporting.
+- Public deployment.
+
+---
+
+# 4. REQUIRED TECHNOLOGY STACK
+
+Use the following technologies wherever appropriate.
+
+## Backend
+
+- Python 3.11 or a currently supported compatible version.
+- Flask.
+- Flask-SQLAlchemy.
+- Flask-Login.
+- Flask-WTF and CSRF protection.
+- Flask-Migrate.
+- REST APIs.
+- SQLAlchemy ORM.
+
+## AI and Multi-Agent System
+
+- LangGraph.
+- LangChain integration where needed.
+- Groq API.
+- Llama 3.3, if currently supported.
+- Structured JSON outputs.
+- Prompt engineering.
+- Model fallback mechanism.
+- Pydantic for data validation.
+
+Do not assume an old model identifier is still available. Verify supported Groq models and select a suitable current model. Keep model identifiers configurable through environment variables.
+
+## Frontend
+
+- HTML5.
+- CSS3.
+- JavaScript.
+- Bootstrap 5.
+- Chart.js.
+- Leaflet.js for flight/airport maps where suitable.
+- Flask Jinja2 templates.
+
+Create a modern, responsive, professional airport operations dashboard.
+
+## Database
+
+Development:
+- SQLite.
+
+Production:
+- PostgreSQL.
+
+ORM:
+- SQLAlchemy.
+
+## External Integrations
+
+- OpenSky Network API.
+- Aviation flight schedule API or configurable sample flight data provider.
+- Weather API such as OpenWeather.
+- Groq API.
+- Twilio WhatsApp API.
+- QRCode Python library.
+- Ngrok.
+
+## Development Tools
+
+- Visual Studio Code.
+- Git.
+- GitHub.
+- Python virtual environment.
+- Postman or equivalent API testing tool.
+- Pytest.
+
+---
+
+# 5. COMPLETE SYSTEM ARCHITECTURE
+
+Build the application using the following logical architecture.
+
+Frontend:
+HTML + CSS + Bootstrap + JavaScript
+
+↓
+
+Flask Application:
+Authentication + REST APIs + Application Routes
+
+↓
+
+Disruption Detection Engine:
+Flight Monitoring + Severity Classification + Dependency Analysis
+
+↓
+
+LangGraph Orchestration:
+
+1. Flight Delay Agent
+2. Passenger Agent
+3. Gate Agent
+4. Baggage Agent
+5. Crew Agent
+6. Resolution Agent
+
+↓
+
+Groq LLM:
+Recovery Plan Generation + Structured JSON
+
+↓
+
+Operational Validation:
+Python Rules + Constraint Validation + Human Approval
+
+↓
+
+Database:
+Flights + Passengers + Gates + Baggage + Crew + Disruptions + Recovery Plans + Audit Logs
+
+↓
+
+Integrations:
+OpenSky + Weather + Twilio WhatsApp + QR Check-in
+
+↓
+
+Frontend:
+Dashboard + Live Monitoring + Agent Status + Recovery Recommendations + Reports
+
+All agents must use a shared, well-defined AgentState structure.
+
+Use LangGraph state management and explicit sequential workflow edges.
+
+Each agent must return structured results and update the shared state.
+
+The Resolution Agent must receive findings from all five preceding agents.
+
+---
+
+# 6. SIX SPECIALISED AGENTS
+
+Implement every agent in a separate Python module.
+
+## AGENT 1: FLIGHT DELAY AGENT
+
+File:
+agents/flight_delay_agent.py
+
+Responsibilities:
+
+- Analyse flight schedules.
+- Monitor actual and estimated departure times.
+- Detect flight delays.
+- Detect cancellations.
+- Detect diversions.
+- Calculate delay duration.
+- Classify disruption severity.
+- Identify affected aircraft and flights.
+- Analyse weather-related flight disruptions.
+- Generate flight-level operational findings.
+
+Severity classification should be configurable.
+
+Suggested default categories:
+
+- Normal: below 15 minutes.
+- Minor: 15–29 minutes.
+- Moderate: 30–59 minutes.
+- Major: 60–119 minutes.
+- Critical: 120 minutes or more.
+
+Cancellations and diversions must have separate disruption classifications.
+
+These thresholds are project defaults, not official aviation standards.
+
+Output:
+
+Structured JSON containing flight status, delay duration, severity, affected flights, causes, and recommended actions.
+
+## AGENT 2: PASSENGER AGENT
+
+File:
+agents/passenger_agent.py
+
+Responsibilities:
+
+- Identify affected passengers.
+- Retrieve passenger manifests.
+- Count affected passengers.
+- Identify passengers requiring rebooking.
+- Identify connecting-flight passengers.
+- Categorise passenger assistance requirements.
+- Generate passenger notification recommendations.
+- Suggest alternative flight options when reliable schedule information exists.
+- Prepare passenger communication messages.
+
+Output:
+
+Structured JSON containing affected passenger information, passenger counts, rebooking recommendations, and notification requirements.
+
+Do not expose unnecessary personal information in AI prompts or dashboard views.
+
+## AGENT 3: GATE AGENT
+
+File:
+agents/gate_agent.py
+
+Responsibilities:
+
+- Retrieve current gate assignments.
+- Check gate availability.
+- Detect overlapping gate schedules.
+- Identify gate conflicts.
+- Recommend alternative gates.
+- Consider aircraft compatibility.
+- Check turnaround requirements.
+- Avoid assigning an occupied or incompatible gate.
+
+Output:
+
+Structured JSON containing gate status, conflicts, alternative gates, and suggested assignments.
+
+## AGENT 4: BAGGAGE AGENT
+
+File:
+agents/baggage_agent.py
+
+Responsibilities:
+
+- Retrieve baggage records.
+- Identify baggage associated with affected flights.
+- Track baggage processing status.
+- Identify transfer baggage.
+- Detect baggage handling conflicts.
+- Recommend baggage rescheduling.
+- Flag baggage requiring special attention.
+- Maintain baggage-to-flight relationships.
+
+Output:
+
+Structured JSON containing baggage status, affected baggage records, handling requirements, and recommendations.
+
+Use simulated baggage records if no real baggage system API exists.
+
+Clearly label simulated information.
+
+## AGENT 5: CREW AGENT
+
+File:
+agents/crew_agent.py
+
+Responsibilities:
+
+- Retrieve pilot and cabin crew information.
+- Check crew assignments.
+- Check crew availability.
+- Identify overlapping assignments.
+- Analyse estimated duty duration.
+- Identify potential duty-time violations.
+- Recommend available replacement crew.
+- Identify crew-related operational risks.
+
+Use configurable duty-time limits and rest rules for the academic simulation.
+
+Do not claim that simplified project rules constitute regulatory compliance. A production system would need validated jurisdiction-specific aviation regulations and operator procedures.
+
+Output:
+
+Structured JSON containing crew availability, assignment conflicts, duty-time risk, and recommendations.
+
+## AGENT 6: RESOLUTION AGENT
+
+File:
+agents/resolution_agent.py
+
+This is the central decision-support agent.
+
+Responsibilities:
+
+- Receive findings from the first five agents.
+- Analyse all operational impacts.
+- Identify dependencies between departments.
+- Prioritise recovery actions.
+- Generate a structured recovery plan using Groq.
+- Provide passenger assistance recommendations.
+- Recommend gate changes.
+- Recommend baggage actions.
+- Recommend crew actions.
+- Explain the reasons behind each recommendation.
+- Identify operational risks.
+- Assign priority and urgency.
+
+The Resolution Agent must use the LLM for synthesis and explanation, not for inventing facts or overriding operational constraints.
+
+All proposed actions must be validated against deterministic Python rules.
+
+Required JSON output:
+
+{
+  "disruption_id": "DIS-001",
+  "airport": "HYD",
+  "severity": "MAJOR",
+  "summary": "Flight disruption recovery summary",
+  "affected_flights": [],
+  "passenger_impact": {},
+  "gate_actions": [],
+  "baggage_actions": [],
+  "crew_actions": [],
+  "recovery_actions": [
+    {
+      "priority": 1,
+      "action": "Suggested action",
+      "department": "Operations",
+      "reason": "Reason",
+      "status": "PENDING_APPROVAL"
+    }
+  ],
+  "risks": [],
+  "passenger_notifications": [],
+  "requires_human_approval": true,
+  "confidence": 0.0
+}
+
+Validate all outputs with Pydantic.
+
+If the primary Groq model fails:
+
+1. Retry with bounded exponential backoff where appropriate.
+2. Switch to a configured fallback model.
+3. If both models fail, use a deterministic recovery template.
+4. Record the fallback event.
+5. Never return fabricated success.
+
+---
+
+# 7. LANGGRAPH WORKFLOW
+
+Create:
+
+graph/state.py
+
+graph/workflow.py
+
+Define a shared AgentState containing:
+
+- Disruption information.
+- Airport information.
+- Flight records.
+- Passenger records.
+- Gate information.
+- Baggage information.
+- Crew information.
+- Flight Delay Agent output.
+- Passenger Agent output.
+- Gate Agent output.
+- Baggage Agent output.
+- Crew Agent output.
+- Resolution Agent output.
+- Agent execution status.
+- Errors.
+- Timestamps.
+- Model information.
+
+Create this workflow:
+
+START
+  |
+Flight Delay Agent
+  |
+Passenger Agent
+  |
+Gate Agent
+  |
+Baggage Agent
+  |
+Crew Agent
+  |
+Resolution Agent
+  |
+END
+
+Each agent must have its own node.
+
+Ensure the shared state is updated correctly after each node.
+
+Implement:
+
+- Agent execution logging.
+- Error handling.
+- Execution timestamps.
+- Individual agent statuses.
+- Workflow execution tracking.
+- Structured output validation.
+
+If a non-critical external service fails, use clearly labelled cached or simulated data when available. Do not silently treat stale or simulated data as live.
+
+The dashboard must display agent execution progress.
+
+---
+
+# 8. AIRPORT DIGITAL TWIN AND DATABASE
+
+Implement SQLAlchemy database models.
+
+Create separate models for:
+
+1. Airport
+2. Flight
+3. Aircraft
+4. Passenger
+5. Gate
+6. GateAssignment
+7. Baggage
+8. Crew
+9. CrewAssignment
+10. Disruption
+11. RecoveryPlan
+12. RecoveryAction
+13. Notification
+14. AgentExecution
+15. AuditLog
+16. User
+17. APIIntegrationLog
+
+Define proper:
+
+- Primary keys.
+- Foreign keys.
+- Relationships.
+- Unique constraints.
+- Indexes.
+- Timestamps.
+- Status fields.
+- Data validation.
+
+Support these airports:
+
+HYD – Hyderabad.
+
+BOM – Mumbai.
+
+VTZ – Visakhapatnam.
+
+Seed the database with realistic but explicitly simulated academic demonstration data.
+
+Include:
+
+- Sample flights.
+- Sample passengers.
+- Sample gates.
+- Sample aircraft.
+- Sample baggage records.
+- Sample crew.
+- Sample assignments.
+- Sample operational disruptions.
+
+Never present generated demonstration data as actual live airport operations.
+
+Provide a database initialisation command and seed script.
+
+---
+
+# 9. DISRUPTION DETECTION ENGINE
+
+Create:
+
+services/disruption_engine.py
+
+Implement:
+
+- Flight delay detection.
+- Cancellation detection.
+- Diversion detection.
+- Weather-related disruption identification.
+- Severity classification.
+- Affected passenger calculation.
+- Gate conflict detection.
+- Crew availability analysis.
+- Baggage dependency identification.
+- Disruption record creation.
+
+Support manual what-if simulation.
+
+Example:
+
+Airport: HYD
+
+Flight: AI101
+
+Scheduled Departure: 10:00 AM
+
+Simulated Delay: 90 minutes
+
+Expected result:
+
+1. Flight Delay Agent detects a major delay.
+2. Passenger Agent identifies affected passengers.
+3. Gate Agent checks gate conflicts.
+4. Baggage Agent identifies affected baggage.
+5. Crew Agent checks crew duty-time constraints.
+6. Resolution Agent produces a prioritised recovery plan.
+
+Allow users to simulate:
+
+- 30-minute delay.
+- 60-minute delay.
+- 90-minute delay.
+- 120-minute delay.
+- Flight cancellation.
+- Flight diversion.
+- Weather disruption.
+
+Allow custom simulation values.
+
+Store every simulation in the database.
+
+---
+
+# 10. EXTERNAL API INTEGRATIONS
+
+## OpenSky Network
+
+Create:
+
+services/opensky_service.py
+
+Integrate aircraft telemetry using the OpenSky Network API.
+
+Retrieve available:
+
+- Aircraft identifiers.
+- Callsigns.
+- Geographic positions.
+- Altitude.
+- Velocity.
+- Heading.
+- Aircraft state information.
+
+Use supported authentication methods and current API limits.
+
+Associate aircraft telemetry with flights only when a reliable identifier or matching rule is available.
+
+If live telemetry is unavailable, show a clearly labelled simulated fallback.
+
+## Weather API
+
+Create:
+
+services/weather_service.py
+
+Integrate a configurable weather API.
+
+Retrieve available:
+
+- Temperature.
+- Weather conditions.
+- Wind speed.
+- Visibility.
+- Rain.
+- Weather alerts.
+
+Associate weather information with supported airport locations.
+
+Use weather information as a disruption input, not as an automatic determination of flight safety.
+
+## Flight Schedule API
+
+Create:
+
+services/flight_service.py
+
+Use a configurable flight schedule data provider if credentials and access are available.
+
+If unavailable, implement a simulated flight schedule provider.
+
+Keep the live provider and simulated provider separate.
+
+Display data source and last updated time.
+
+---
+
+# 11. FLASK BACKEND
+
+Create the Flask application.
+
+Required routes:
+
+Authentication:
+
+- /login
+- /logout
+
+Dashboard:
+
+- /
+- /dashboard
+
+Flights:
+
+- /flights
+- /api/flights
+- /api/flights/<id>
+
+Disruptions:
+
+- /disruptions
+- /api/disruptions
+- /api/disruptions/<id>
+- /api/disruptions/simulate
+
+Agents:
+
+- /api/agents/run
+- /api/agents/status/<id>
+
+Recovery:
+
+- /api/recovery/<id>
+- /api/recovery/<id>/approve
+- /api/recovery/<id>/reject
+
+Passengers:
+
+- /passengers
+- /api/passengers
+
+Gates:
+
+- /gates
+- /api/gates
+
+Baggage:
+
+- /baggage
+- /api/baggage
+
+Crew:
+
+- /crew
+- /api/crew
+
+Notifications:
+
+- /api/notifications/send
+- /webhooks/twilio
+
+Reports:
+
+- /reports
+- /api/reports
+- /api/reports/export
+
+Integrations:
+
+- /api/telemetry
+- /api/weather
+
+Implement:
+
+- Input validation.
+- Authentication.
+- Role-based permissions.
+- CSRF protection for browser forms.
+- Secure session handling.
+- Proper HTTP status codes.
+- Error responses in JSON.
+- Logging.
+- Rate limiting on sensitive endpoints where appropriate.
+
+Create administrator and operations-user roles.
+
+Provide secure initial admin creation through environment configuration or a setup command. Never hardcode a production password.
+
+---
+
+# 12. FRONTEND AND AIRPORT OPERATIONS DASHBOARD
+
+Create a modern professional dashboard.
+
+Design inspiration:
+
+- Modern airport operations command centre.
+- Airline management systems.
+- Enterprise SaaS dashboards.
+- Real-time monitoring interfaces.
+
+Use a professional dark navy/blue theme with clear status colours.
+
+The interface must be responsive and work on desktop, laptop, tablet, and mobile.
+
+## Dashboard Page
+
+Display:
+
+- Total flights.
+- On-time flights.
+- Delayed flights.
+- Cancelled flights.
+- Active disruptions.
+- Affected passengers.
+- Available gates.
+- Crew availability.
+- Active recovery plans.
+
+Add:
+
+- Flight status charts.
+- Disruption severity charts.
+- Airport selection.
+- Live monitoring status.
+- Recent disruption activity.
+- Agent execution overview.
+- Recent recovery recommendations.
+
+## Flight Monitoring Page
+
+Display:
+
+- Flight number.
+- Airline.
+- Origin.
+- Destination.
+- Scheduled departure.
+- Estimated departure.
+- Actual departure where available.
+- Flight status.
+- Delay duration.
+- Aircraft.
+- Airport.
+
+Add search and filters.
+
+## Disruption Management Page
+
+Display:
+
+- Disruption ID.
+- Airport.
+- Flight.
+- Disruption type.
+- Severity.
+- Affected passengers.
+- Current status.
+- Created time.
+
+Include:
+
+- Create disruption.
+- Manual simulation.
+- Run six-agent workflow.
+- View recovery plan.
+
+## Agent Pipeline Page
+
+Show all six agents.
+
+Display:
+
+- Pending.
+- Running.
+- Completed.
+- Failed.
+- Execution duration.
+- Agent output.
+- Error messages.
+
+Show sequential workflow progress visually.
+
+## Passenger Management Page
+
+Display:
+
+- Passenger reference.
+- Flight.
+- Booking reference.
+- Passenger status.
+- Rebooking status.
+- Notification status.
+
+Protect passenger personal data.
+
+## Gate Management Page
+
+Display:
+
+- Gate number.
+- Terminal.
+- Current assignment.
+- Availability.
+- Aircraft compatibility.
+- Scheduling conflicts.
+
+## Baggage Management Page
+
+Display:
+
+- Baggage reference.
+- Flight.
+- Passenger reference.
+- Handling status.
+- Transfer requirement.
+- Disruption status.
+
+## Crew Management Page
+
+Display:
+
+- Crew ID.
+- Crew role.
+- Assigned flight.
+- Availability.
+- Duty status.
+- Estimated duty duration.
+- Potential duty-time risks.
+
+## Recovery Centre
+
+Display:
+
+- AI-generated recovery summary.
+- Prioritised recovery actions.
+- Department responsible.
+- Reason for recommendation.
+- Risks.
+- Passenger communication suggestions.
+- Approval status.
+
+Include:
+
+- Approve recommendation.
+- Reject recommendation.
+- Record approval comments.
+- Export recovery plan.
+
+Never automatically execute operational changes without human approval.
+
+## Reports Page
+
+Provide:
+
+- Daily disruption report.
+- Airport-wise report.
+- Flight-wise report.
+- Agent execution report.
+- Recovery performance report.
+- Notification report.
+- Audit report.
+
+Allow CSV and PDF export.
+
+---
+
+# 13. WHATSAPP PASSENGER NOTIFICATIONS
+
+Create:
+
+services/whatsapp_service.py
+
+Integrate Twilio WhatsApp API.
+
+Requirements:
+
+- Send passenger flight delay notifications.
+- Send cancellation notifications.
+- Send diversion updates.
+- Send rebooking information.
+- Send recovery updates.
+- Record notification delivery status where supported.
+- Store message timestamps.
+- Maintain notification history.
+- Handle Twilio API failures.
+- Validate incoming webhook signatures.
+- Avoid duplicate notifications.
+
+Use approved WhatsApp templates when required by Twilio and WhatsApp policies.
+
+Never send messages to real passengers automatically using demonstration data.
+
+Provide a sandbox or test mode.
+
+Keep Twilio credentials in environment variables.
+
+---
+
+# 14. QR-BASED CHECK-IN
+
+Create:
+
+services/qr_service.py
+
+Implement:
+
+- Generate unique check-in tokens.
+- Create QR codes.
+- Generate check-in links.
+- Associate QR codes with passenger bookings.
+- Display QR codes on the dashboard.
+- Provide secure token validation.
+- Support expiration.
+- Prevent token reuse where appropriate.
+
+Use a local demonstration check-in page.
+
+Do not claim to integrate with a real airline check-in system unless an authorised airline API is actually available.
+
+---
+
+# 15. LIVE FLIGHT MONITORING AND MAP
+
+Implement a live monitoring page.
+
+Use Leaflet.js and a suitable map provider.
+
+Display:
+
+- Supported airports.
+- Available aircraft telemetry.
+- Flight information.
+- Aircraft positions when available.
+- Last updated timestamp.
+- Data source.
+
+Refresh information using JavaScript polling or another suitable mechanism.
+
+Do not fabricate aircraft positions or label simulated aircraft as live.
+
+---
+
+# 16. MODEL FALLBACK AND RELIABILITY
+
+Implement a robust LLM service.
+
+Create a central AI service module.
+
+Requirements:
+
+- Primary Groq model.
+- Configurable fallback Groq model.
+- Timeout handling.
+- Rate-limit handling.
+- Bounded retries.
+- Structured JSON parsing.
+- Pydantic validation.
+- Error logging.
+- Deterministic fallback recovery plan.
+
+If Groq is unavailable, the application must remain usable.
+
+The deterministic fallback must produce a valid, clearly labelled non-LLM recovery recommendation.
+
+Record which model was used and whether fallback was activated.
+
+---
+
+# 17. SECURITY AND AI GOVERNANCE
+
+Implement:
+
+- Environment variable management.
+- Password hashing.
+- Authentication.
+- Role-based authorisation.
+- CSRF protection.
+- Secure cookies in production.
+- Input validation.
+- API request timeouts.
+- Secret redaction in logs.
+- Rate limiting.
+- Audit trails.
+- Personal data minimisation.
+- Human approval for operational actions.
+
+AI governance requirements:
+
+- The LLM must not invent flight records.
+- The LLM must not invent passenger details.
+- The LLM must not fabricate API responses.
+- The LLM must not override deterministic safety constraints.
+- The LLM must explain recommendations.
+- All recovery plans must be validated.
+- Every recovery action must have an approval status.
+- Uncertain or missing information must be identified explicitly.
+
+---
+
+# 18. PROJECT FOLDER STRUCTURE
+
+Create the following organised project structure:
+
+AeroNexus/
+│
+├── app.py
+├── config.py
+├── requirements.txt
+├── .env.example
+├── .env
+├── .gitignore
+├── README.md
+│
+├── agents/
+│   ├── __init__.py
+│   ├── flight_delay_agent.py
+│   ├── passenger_agent.py
+│   ├── gate_agent.py
+│   ├── baggage_agent.py
+│   ├── crew_agent.py
+│   └── resolution_agent.py
+│
+├── graph/
+│   ├── __init__.py
+│   ├── state.py
+│   └── workflow.py
+│
+├── database/
+│   ├── __init__.py
+│   ├── db.py
+│   ├── models.py
+│   └── seed.py
+│
+├── services/
+│   ├── __init__.py
+│   ├── ai_service.py
+│   ├── opensky_service.py
+│   ├── weather_service.py
+│   ├── flight_service.py
+│   ├── disruption_engine.py
+│   ├── whatsapp_service.py
+│   └── qr_service.py
+│
+├── routes/
+│   ├── __init__.py
+│   ├── auth.py
+│   ├── dashboard.py
+│   ├── flights.py
+│   ├── disruptions.py
+│   ├── agents.py
+│   ├── recovery.py
+│   ├── passengers.py
+│   ├── gates.py
+│   ├── baggage.py
+│   ├── crew.py
+│   ├── reports.py
+│   └── webhooks.py
+│
+├── templates/
+│   ├── base.html
+│   ├── login.html
+│   ├── dashboard.html
+│   ├── flights.html
+│   ├── disruptions.html
+│   ├── agents.html
+│   ├── recovery.html
+│   ├── passengers.html
+│   ├── gates.html
+│   ├── baggage.html
+│   ├── crew.html
+│   └── reports.html
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   ├── dashboard.js
+│   │   ├── flights.js
+│   │   ├── disruptions.js
+│   │   └── agents.js
+│   └── images/
+│
+├── tests/
+│   ├── conftest.py
+│   ├── test_auth.py
+│   ├── test_database.py
+│   ├── test_agents.py
+│   ├── test_workflow.py
+│   ├── test_disruptions.py
+│   ├── test_recovery.py
+│   └── test_integrations.py
+│
+├── migrations/
+│
+└── instance/
+
+You may add additional modules when necessary, but do not remove required functionality.
+
+---
+
+# 19. CONFIGURATION AND ENVIRONMENT VARIABLES
+
+Create a complete .env.example.
+
+Include placeholders for:
+
+FLASK_SECRET_KEY=
+DATABASE_URL=
+GROQ_API_KEY=
+GROQ_PRIMARY_MODEL=
+GROQ_FALLBACK_MODEL=
+OPENSKY_CLIENT_ID=
+OPENSKY_CLIENT_SECRET=
+WEATHER_API_KEY=
+FLIGHT_API_KEY=
+TWILIO_ACCOUNT_SID=
+TWILIO_AUTH_TOKEN=
+TWILIO_WHATSAPP_NUMBER=
+PUBLIC_BASE_URL=
+NGROK_AUTHTOKEN=
+ADMIN_USERNAME=
+ADMIN_PASSWORD=
+
+Use only the credentials required by the enabled integrations.
+
+The application must start even when optional external API credentials are missing.
+
+In such cases:
+
+- Display an integration warning.
+- Use clearly labelled demonstration data where appropriate.
+- Keep the application functional.
+- Never pretend that a disabled integration is working.
+
+Do not commit .env to GitHub.
+
+---
+
+# 20. TESTING REQUIREMENTS
+
+Use Pytest.
+
+Create unit tests, integration tests, and application tests.
+
+Test the following:
+
+## Database
+
+- Database creation.
+- Table relationships.
+- Foreign keys.
+- Airport records.
+- Flight records.
+- Passenger records.
+- Gate records.
+- Baggage records.
+- Crew records.
+
+## Flight Disruption
+
+- Normal flight.
+- Minor delay.
+- Moderate delay.
+- Major delay.
+- Critical delay.
+- Cancellation.
+- Diversion.
+- Weather disruption.
+
+## Six Agents
+
+Test each agent independently.
+
+Verify that:
+
+- Each agent receives the correct information.
+- Each agent generates valid structured output.
+- Each agent updates shared state.
+- Errors are handled correctly.
+
+## LangGraph
+
+Verify:
+
+- Correct execution sequence.
+- All six agents run.
+- Resolution Agent receives five agent outputs.
+- Workflow completes.
+- Execution status is recorded.
+
+## AI
+
+Test:
+
+- Groq success.
+- Invalid JSON response.
+- Model timeout.
+- Rate limit.
+- Primary model failure.
+- Fallback model success.
+- Both models unavailable.
+- Deterministic recovery fallback.
+
+## Frontend
+
+Test:
+
+- Login.
+- Logout.
+- Dashboard.
+- Airport selection.
+- Flight filtering.
+- Disruption simulation.
+- Agent execution.
+- Recovery plan display.
+- Approval workflow.
+- Report export.
+
+## Integrations
+
+Test external APIs using mocked responses.
+
+Test Twilio in sandbox/test mode.
+
+Test QR code generation and token validation.
+
+Test webhook signature validation.
+
+## Security
+
+Test:
+
+- Unauthenticated access.
+- Role permissions.
+- Invalid input.
+- CSRF protection.
+- Secret exposure.
+- Invalid recovery approval requests.
+
+Do not use real passenger data.
+
+Generate a final test report showing:
+
+- Total tests.
+- Passed tests.
+- Failed tests.
+- Skipped tests.
+- Known limitations.
+
+Never claim all tests passed unless the test results confirm that.
+
+---
+
+# 21. DEPLOYMENT
+
+Prepare the project for local development and public demonstration.
+
+## Local Deployment
+
+Provide commands for:
+
+1. Creating a Python virtual environment.
+2. Installing dependencies.
+3. Configuring environment variables.
+4. Initialising the database.
+5. Seeding sample data.
+6. Starting the Flask server.
+
+Example:
+
+python -m venv venv
+
+Windows:
+
+venv\Scripts\activate
+
+Install:
+
+pip install -r requirements.txt
+
+Initialise:
+
+flask --app app init-db
+
+Seed:
+
+flask --app app seed-db
+
+Run:
+
+flask --app app run --debug
+
+Adjust commands to match the actual CLI implementation.
+
+## Public Deployment
+
+Prepare deployment through Ngrok for the academic demonstration.
+
+Requirements:
+
+- Configure Ngrok authentication.
+- Start the Flask application.
+- Expose the application through an HTTPS tunnel.
+- Configure PUBLIC_BASE_URL.
+- Configure Twilio webhook URL.
+- Validate webhook callbacks.
+- Test the public dashboard.
+- Test API endpoints.
+- Explain Ngrok URL changes.
+
+Also prepare production deployment configuration using a proper WSGI server such as Gunicorn and PostgreSQL.
+
+Do not expose Flask debug mode publicly.
+
+Do not claim the application is publicly deployed until the deployment is actually completed and verified.
+
+---
+
+# 22. DOCUMENTATION AND FINAL DELIVERABLES
+
+Create the following documentation:
+
+1. README.md
+2. PROJECT_ARCHITECTURE.md
+3. DATABASE_SCHEMA.md
+4. API_DOCUMENTATION.md
+5. INSTALLATION_GUIDE.md
+6. USER_GUIDE.md
+7. TESTING_REPORT.md
+8. DEPLOYMENT_GUIDE.md
+9. PROJECT_LIMITATIONS.md
+
+The README must include:
+
+- Project overview.
+- Problem statement.
+- Objectives.
+- Technology stack.
+- Architecture.
+- Folder structure.
+- Installation.
+- Environment configuration.
+- Database setup.
+- Running instructions.
+- API integrations.
+- Testing.
+- Deployment.
+- Screenshots section.
+
+Create a Mermaid architecture diagram.
+
+Create a Mermaid sequence diagram showing the six-agent workflow.
+
+Create a Mermaid database relationship diagram.
+
+---
+
+# 23. PROJECT MILESTONES
+
+Implement the project according to these milestones.
+
+## Milestone 1: AI Model Selection, Architecture and Environment Setup
+
+- Install dependencies.
+- Configure Python.
+- Configure Flask.
+- Configure Groq.
+- Configure external API credentials.
+- Design AgentState.
+- Design LangGraph architecture.
+- Create the folder structure.
+
+## Milestone 2: Airport Digital Twin and Core Disruption Management
+
+- Implement SQLAlchemy models.
+- Create database.
+- Seed airport information.
+- Implement flight records.
+- Implement passengers.
+- Implement gates.
+- Implement baggage.
+- Implement crew.
+- Implement disruption detection.
+- Integrate OpenSky telemetry.
+
+## Milestone 3: Backend, Multi-Agent Orchestration and AI Recovery Engine
+
+- Develop Flask routes.
+- Implement authentication.
+- Implement six agents.
+- Integrate LangGraph.
+- Integrate Groq.
+- Implement structured JSON.
+- Implement fallback models.
+- Integrate Twilio.
+
+## Milestone 4: Frontend and Airport Operations Dashboard
+
+- Develop login.
+- Develop dashboard.
+- Develop flight monitoring.
+- Develop disruption management.
+- Develop agent visualisation.
+- Develop passenger management.
+- Develop gate management.
+- Develop baggage management.
+- Develop crew management.
+- Develop recovery centre.
+- Develop reports.
+
+## Milestone 5: Testing, Deployment and Completion
+
+- Run unit tests.
+- Run integration tests.
+- Test external integrations.
+- Test fallback mechanisms.
+- Test security.
+- Fix errors.
+- Prepare deployment.
+- Configure Ngrok.
+- Prepare documentation.
+- Generate final test report.
+
+The supplied academic timeline is two weeks, with the first three milestones targeted for Week 1 and the final two for Week 2. Prioritise a functioning core before optional enhancements.
+
+---
+
+# 24. EVALUATION CRITERIA
+
+The completed project must satisfy these evaluation weights.
+
+## 1. System Architecture and Environment Configuration – 10%
+
+- Correct application architecture.
+- Appropriate Groq model configuration.
+- External API configuration.
+- Python environment.
+- LangGraph workflow.
+
+## 2. Database Design and Disruption Detection – 20%
+
+- Correct SQLAlchemy schema.
+- Airport digital twin.
+- Flight and operational data management.
+- Disruption thresholds.
+- Severity classification.
+- Manual simulation.
+- OpenSky integration.
+
+## 3. Multi-Agent AI Implementation and Recovery Engine – 30%
+
+- Six specialised agents.
+- Sequential LangGraph orchestration.
+- Shared AgentState.
+- Deterministic operational analysis.
+- Groq-powered recovery plans.
+- Structured JSON.
+- Model fallback.
+
+## 4. Frontend and Passenger Communication – 20%
+
+- Responsive dashboard.
+- Live flight monitoring.
+- Disruption management.
+- Agent pipeline visualisation.
+- Passenger manifests.
+- Gate management.
+- Baggage tracking.
+- Crew monitoring.
+- WhatsApp notifications.
+- QR check-in.
+
+## 5. Testing, Deployment and Documentation – 20%
+
+- Testing across all three airports.
+- Authentication.
+- Disruption simulation.
+- Agent execution.
+- External API failure handling.
+- Notifications.
+- Ngrok deployment.
+- Operational reporting.
+- Complete documentation.
+
+---
+
+# 25. IMPORTANT IMPLEMENTATION INSTRUCTIONS
+
+Follow these instructions throughout development.
+
+1. First inspect the existing workspace and determine whether any project files already exist.
+
+2. Create the AeroNexus project in the current workspace. Do not overwrite unrelated user files.
+
+3. Build the actual application, not merely a sample code demonstration.
+
+4. Create complete source files.
+
+5. Do not leave TODO comments instead of implementing required functionality.
+
+6. Do not use empty functions, fake API success responses, or placeholder recovery logic.
+
+7. If an external API requires credentials, implement its real integration and provide a working simulated fallback.
+
+8. Clearly distinguish live data, cached data, and simulated data.
+
+9. Keep the frontend and backend connected through working endpoints.
+
+10. Ensure that every button performs its intended function.
+
+11. Ensure that every form validates its input.
+
+12. Ensure that every agent can be executed independently and through LangGraph.
+
+13. Ensure that the Resolution Agent uses findings from all five preceding agents.
+
+14. Validate AI-generated outputs before storing or displaying them.
+
+15. Handle failures without crashing the entire application.
+
+16. Keep sensitive information secure.
+
+17. Use database migrations for schema changes.
+
+18. Use reusable code and maintainable architecture.
+
+19. Write meaningful comments in important sections.
+
+20. Test each module after implementation.
+
+21. Fix errors before proceeding.
+
+22. Do not claim that an API integration, test, or deployment is successful without verifying it.
+
+23. Keep the application usable even if Groq, OpenSky, weather, or Twilio is unavailable.
+
+24. Do not automatically execute real airport operational changes.
+
+25. Do not use real passenger data in demonstrations.
+
+---
+
+# 26. HOW I WANT YOU TO WORK WITH ANTIGRAVITY
+
+Work as an autonomous coding agent.
+
+Use the terminal and file-editing capabilities available to you.
+
+Follow this development sequence:
+
+STEP 1:
+Inspect the development environment.
+
+Check Python, pip, Git, and available software.
+
+STEP 2:
+Create the complete project folder structure.
+
+STEP 3:
+Create requirements.txt and configuration files.
+
+STEP 4:
+Implement the database and seed data.
+
+STEP 5:
+Implement the disruption engine.
+
+STEP 6:
+Implement external API integrations.
+
+STEP 7:
+Implement all six specialised agents.
+
+STEP 8:
+Implement shared AgentState and LangGraph workflow.
+
+STEP 9:
+Integrate Groq and fallback mechanisms.
+
+STEP 10:
+Implement Flask backend, authentication, and REST APIs.
+
+STEP 11:
+Implement frontend and all dashboard pages.
+
+STEP 12:
+Implement Twilio WhatsApp and QR check-in.
+
+STEP 13:
+Implement reports and audit logging.
+
+STEP 14:
+Run tests and fix errors.
+
+STEP 15:
+Run the complete application.
+
+STEP 16:
+Verify all major features.
+
+STEP 17:
+Prepare Ngrok and production deployment instructions.
+
+STEP 18:
+Generate complete project documentation.
+
+After completing each stage:
+
+- Explain what was implemented.
+- List the files created or modified.
+- Explain how the implementation works.
+- Show the commands needed to run it.
+- Run relevant tests.
+- Report test results.
+- Identify remaining work.
+
+Do not simply stop after generating the folder structure.
+
+Continue implementation until the full project is complete or a genuine external blocker requires my input.
+
+If execution time or context limits prevent completing everything in one session, save the current state, update a DEVELOPMENT_PROGRESS.md file with completed and remaining tasks, and continue from that file in the next session. Never pretend unfinished work is complete.
+
+---
+
+# 27. FINAL ACCEPTANCE CHECKLIST
+
+Before declaring the project complete, verify all of the following.
+
+[ ] Application starts successfully.
+
+[ ] Database initialises successfully.
+
+[ ] HYD, BOM, and VTZ airports exist.
+
+[ ] Flight data is displayed.
+
+[ ] Passenger records are displayed.
+
+[ ] Gate records are displayed.
+
+[ ] Baggage records are displayed.
+
+[ ] Crew records are displayed.
+
+[ ] Flight delays are detected.
+
+[ ] Cancellations are detected.
+
+[ ] Diversions are supported.
+
+[ ] Manual disruption simulations work.
+
+[ ] OpenSky integration works when credentials/access are available.
+
+[ ] Weather integration works when credentials are available.
+
+[ ] Flight schedule integration or clearly labelled simulated data works.
+
+[ ] Flight Delay Agent works.
+
+[ ] Passenger Agent works.
+
+[ ] Gate Agent works.
+
+[ ] Baggage Agent works.
+
+[ ] Crew Agent works.
+
+[ ] Resolution Agent works.
+
+[ ] All six agents are connected through LangGraph.
+
+[ ] AgentState is shared correctly.
+
+[ ] Groq integration works when configured.
+
+[ ] Structured JSON validation works.
+
+[ ] Primary and fallback model handling works.
+
+[ ] Deterministic fallback works.
+
+[ ] Dashboard displays operational information.
+
+[ ] Flight monitoring works.
+
+[ ] Disruption simulation works.
+
+[ ] Agent pipeline status is displayed.
+
+[ ] Recovery recommendations are displayed.
+
+[ ] Human approval workflow works.
+
+[ ] WhatsApp integration works in the configured test environment.
+
+[ ] QR check-in generation works.
+
+[ ] QR token validation works.
+
+[ ] Audit records are stored.
+
+[ ] Reports can be exported.
+
+[ ] Authentication works.
+
+[ ] Role permissions work.
+
+[ ] Security checks pass.
+
+[ ] Automated tests pass or any remaining failures are clearly documented.
+
+[ ] Public deployment instructions are complete.
+
+[ ] Ngrok public access is verified if deployment credentials and permission are available.
+
+[ ] README and technical documentation are complete.
+
+---
+
+# FINAL EXPECTATION
+
+Build AeroNexus as a complete, professional, functional, and demonstrable Generative AI airport disruption management platform.
+
+The final application must demonstrate how six specialised AI agents coordinate to analyse flight disruptions, passenger impacts, gates, baggage, and crew availability and generate a prioritised recovery plan.
+
+The project must be suitable for:
+
+- B.Tech academic project submission.
+- College project demonstrations.
+- Technical evaluation.
+- GitHub portfolio.
+- Beginner-level learning.
+- Further development into a production-grade decision-support platform.
+
+Start by inspecting the current workspace and checking the development environment.
+
+Then immediately begin implementation.
+
+**IMPORTANT: BUILD THE COMPLETE WORKING PROJECT. DO NOT STOP AT PLANNING, ARCHITECTURE, OR BASIC DEMO CODE.**

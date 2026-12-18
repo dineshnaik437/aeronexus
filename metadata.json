@@ -1,0 +1,6 @@
+{
+  "name": "AeroNexus",
+  "description": "Intelligent Airport Disruption Management and Recovery Platform using Multi-Agent Systems across HYD, BOM, and VTZ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
